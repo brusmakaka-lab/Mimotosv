@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Motorcycle {
+  id             String   @id @default(cuid())
+  brand          String
+  model          String
+  slug           String   @unique
+  year           Int
+  condition      String
+  category       String
+  engine         String?
+  cc             Int
+  mileage        Int?
+  price          Int?
+  showPrice      Boolean  @default(true)
+  financingText  String?
+  description    String
+  color          String?
+  transmission   String?
+  status         String   @default("disponible")
+  featured       Boolean  @default(false)
+  offer          Boolean  @default(false)
+  recent         Boolean  @default(false)
+  published      Boolean  @default(true)
+  images         String[]
+  whatsappClicks Int      @default(0)
+  views          Int      @default(0)
+  leads          Lead[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Lead {
+  id           String      @id @default(cuid())
+  name         String
+  phone        String
+  message      String
+  type         String
+  motorcycleId String?
+  motorcycle   Motorcycle? @relation(fields: [motorcycleId], references: [id], onDelete: SetNull)
+  createdAt    DateTime    @default(now())
+}
+
+model SiteSettings {
+  id             String @id @default("site")
+  businessName   String @default("Mi Moto San Vicente")
+  whatsapp       String @default("5492224555555")
+  instagram      String @default("mimotosanvicente")
+  address        String @default("San Vicente, Buenos Aires")
+  openingHours   String @default("Lunes a sabado de 9 a 18 hs")
+  heroTitle      String @default("Tu proxima moto esta en San Vicente")
+  heroSubtitle   String @default("Motos 0km y usadas seleccionadas, financiacion y atencion personalizada.")
+  heroImage      String @default("/assets/hero-showroom-premium.png")
+  heroPrimaryCta String @default("Ver catalogo")
+  heroSecondaryCta String @default("Consultar por WhatsApp")
+  heroOverlayEnabled Boolean @default(true)
+  primaryColor   String @default("#ffcc00")
+  secondaryColor String @default("#111111")
+}
+
+model Announcement {
+  id            String   @id @default(cuid())
+  title         String?
+  text          String
+  image         String?
+  link          String?
+  icon          String?
+  active        Boolean  @default(true)
+  featured      Boolean  @default(false)
+  showOnHome    Boolean  @default(true)
+  showOnCatalog Boolean  @default(true)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
